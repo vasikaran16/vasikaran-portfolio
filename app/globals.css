@@ -1,0 +1,91 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-black: #000000;
+  --color-near-black: #0a0a0a;
+  --color-cream: #efeee9;
+  --color-white: #ffffff;
+  --color-soft-gray: #a3a3a3;
+  --border-gray: rgba(255, 255, 255, 0.15);
+  --border-dark: rgba(0, 0, 0, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+body {
+  background-color: var(--color-near-black);
+  color: var(--color-cream);
+  font-family: "Helvetica Neue", "Helvetica Neue ME", Helvetica, Arial,
+    sans-serif;
+  overflow-x: hidden;
+  width: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html,
+body {
+  max-width: 100vw;
+}
+
+/* Visible focus states for accessibility */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 1.5px solid var(--color-cream);
+  outline-offset: 4px;
+}
+
+.section-dark a:focus-visible,
+.section-dark button:focus-visible {
+  outline-color: var(--color-cream);
+}
+
+.section-light a:focus-visible,
+.section-light button:focus-visible {
+  outline-color: var(--color-black);
+}
+
+/* Prevent body scroll when mobile drawer is open */
+body.drawer-open {
+  overflow: hidden;
+  height: 100dvh;
+}
+
+/* Custom text-balance fallback */
+.balance {
+  text-wrap: balance;
+}
+
+::selection {
+  background: var(--color-cream);
+  color: var(--color-black);
+}
+
+.section-light ::selection {
+  background: var(--color-black);
+  color: var(--color-cream);
+}
