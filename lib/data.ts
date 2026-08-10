@@ -45,7 +45,7 @@ export const about = {
   heading: "About Me",
 
   paragraph:
-  "I’m passionate about using technology to turn ideas into practical solutions. As an AI & Data Science developer, I enjoy working with data, building machine learning models, and developing applications that bring intelligent systems into real-world use. I’m naturally curious and enjoy learning through hands-on projects, experimenting with new approaches, and solving problems along the way. My goal is to continue growing as an AI engineer while building reliable, meaningful applications that combine data, intelligence, and effective software design.",
+    "I’m passionate about using technology to turn ideas into practical solutions. As an AI & Data Science developer, I enjoy working with data, building machine learning models, and developing applications that bring intelligent systems into real-world use. I’m naturally curious and enjoy learning through hands-on projects, experimenting with new approaches, and solving problems along the way. My goal is to continue growing as an AI engineer while building reliable, meaningful applications that combine data, intelligence, and effective software design.",
 
   metadata: "B.Tech AI & Data Science · Chennai, Tamil Nadu",
 };
@@ -53,11 +53,9 @@ export const about = {
 export const skillCategories = [
   {
     label: "Programming",
-    skills: [
-      "Python",
-      "SQL",
-    ],
+    skills: ["Python", "SQL"],
   },
+
   {
     label: "Machine Learning",
     skills: [
@@ -68,6 +66,7 @@ export const skillCategories = [
       "Feature Engineering",
     ],
   },
+
   {
     label: "Deep Learning",
     skills: [
@@ -78,6 +77,7 @@ export const skillCategories = [
       "NLP",
     ],
   },
+
   {
     label: "Data Science",
     skills: [
@@ -88,6 +88,7 @@ export const skillCategories = [
       "Jupyter Notebook",
     ],
   },
+
   {
     label: "Tools & Deployment",
     skills: [
@@ -156,8 +157,7 @@ export const projects = [
       "Streamlit",
     ],
 
-    repo:
-      "https://github.com/vasikaran16/movie-recommendation",
+    repo: "https://github.com/vasikaran16/movie-recommendation",
 
     live: null,
   },
@@ -168,6 +168,7 @@ export const experience = [
     role: "AI & Full Stack Development Intern",
     org: "NexGen Innovator Solutions, Chennai",
     dates: "June 2025 – July 2025",
+
     points: [
       "Developed a Student Portfolio Portal using Python, Django, SQL, and Generative AI.",
       "Implemented secure user authentication, profile management, and database integration.",
@@ -179,14 +180,17 @@ export const experience = [
 
 export const education = {
   degree: "B.Tech in Artificial Intelligence & Data Science",
-  institution: "Dhanalakshmi Srinivasan College of Engineering and Technology",
+  institution:
+    "Dhanalakshmi Srinivasan College of Engineering and Technology",
   dates: "2022 – 2026",
   cgpa: "CGPA: 8.1/10",
 };
 
 export const seo = {
   title: "Vasikaran A — AI & Data Science Developer",
+
   description:
     "Portfolio of Vasikaran A, an AI & Data Science developer building practical applications with Machine Learning, Deep Learning, NLP, data analytics, and modern web technologies.",
-  url: "[PORTFOLIO_URL_PLACEHOLDER]",
+
+  url: "https://vasikaran-portfolio.vercel.app",
 };

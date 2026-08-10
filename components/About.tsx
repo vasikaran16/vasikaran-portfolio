@@ -27,7 +27,7 @@ export default function About() {
           <div className="md:col-span-7 md:col-start-6">
             <Reveal delay={0.1}>
               <p className="text-lg font-light leading-[1.45] tracking-tight text-cream/90 sm:text-xl md:text-2xl">
-               "I’m passionate about using technology to turn ideas into practical solutions. As an AI & Data Science developer, I enjoy exploring data, building machine learning models, and developing applications that make intelligent systems useful in real-world situations. I’m curious by nature and enjoy learning by building, experimenting with different approaches, and improving my work along the way. My goal is to continue growing as an AI engineer while creating reliable and meaningful applications that combine data, intelligence, and good software design.".
+               I’m passionate about using technology to turn ideas into practical solutions. As an AI & Data Science developer, I enjoy exploring data, building machine learning models, and developing applications that make intelligent systems useful in real-world situations. I’m curious by nature and enjoy learning by building, experimenting with different approaches, and improving my work along the way. My goal is to continue growing as an AI engineer while creating reliable and meaningful applications that combine data, intelligence, and good software design.
               </p>
             </Reveal>
 
