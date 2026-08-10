@@ -5,40 +5,56 @@ export default function Education() {
   return (
     <section
       id="education"
-      className="section-dark relative w-full bg-near-black px-5 py-24 sm:px-6 sm:py-32 md:px-8 md:py-40"
+      className="bg-black px-6 py-24 text-cream sm:px-8 sm:py-28 lg:px-12 lg:py-32"
     >
-      <div className="mx-auto max-w-6xl">
+      <div className="mx-auto max-w-[1500px]">
+
+        {/* Section Heading */}
         <Reveal>
-          <span className="text-soft-gray text-xs uppercase tracking-widest">
-            Education
-          </span>
-          <h2 className="mt-4 mb-12 md:mb-16 text-cream font-light tracking-tightest3 text-5xl sm:text-6xl md:text-7xl leading-[0.95]">
-            Education
-          </h2>
+          <div className="mb-16 sm:mb-20">
+            <p className="text-xs uppercase tracking-[0.22em] text-cream/50">
+              Education
+            </p>
+
+            <h2 className="mt-4 text-5xl font-light tracking-[-0.05em] sm:text-6xl md:text-7xl lg:text-8xl">
+              Education
+            </h2>
+          </div>
         </Reveal>
 
+        {/* Education Details */}
         <Reveal delay={0.1}>
-          <div className="border-t border-border-gray py-10 md:py-14 border-b">
-            <div className="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-12">
+          <div className="border-y border-cream/15 py-10 md:py-14">
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-12 md:gap-12">
+
+              {/* Dates */}
               <div className="md:col-span-3">
-                <p className="text-soft-gray text-sm sm:text-base tracking-tight">
+                <p className="text-sm tracking-tight text-cream/50 sm:text-base">
                   {education.dates}
                 </p>
               </div>
+
+              {/* Degree */}
               <div className="md:col-span-9">
-                <h3 className="text-cream text-2xl sm:text-3xl md:text-4xl font-light tracking-tightest3 leading-[1.05]">
+                <h3 className="text-2xl font-light leading-[1.05] tracking-[-0.03em] text-cream sm:text-3xl md:text-4xl">
                   {education.degree}
                 </h3>
-                <p className="mt-2 text-cream/70 text-base sm:text-lg tracking-tight">
+
+                <p className="mt-2 text-base tracking-tight text-cream/65 sm:text-lg">
                   {education.institution}
                 </p>
-                <p className="mt-4 text-soft-gray text-sm sm:text-base tracking-tight">
-                  {education.cgpa}
-                </p>
+
+                {education.cgpa && (
+                  <p className="mt-4 text-sm tracking-tight text-cream/45 sm:text-base">
+                    {education.cgpa}
+                  </p>
+                )}
               </div>
+
             </div>
           </div>
         </Reveal>
+
       </div>
     </section>
   );

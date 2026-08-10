@@ -2,171 +2,403 @@
 
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
-import Image from "next/image";
-import { ArrowDown } from "lucide-react";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { profile } from "@/lib/data";
 
 export default function Hero() {
-  const imgWrapRef = useRef<HTMLDivElement>(null);
+  const heroRef = useRef<HTMLElement>(null);
+  const marqueeRef = useRef<HTMLDivElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const supportRef = useRef<HTMLParagraphElement>(null);
   const ctaRef = useRef<HTMLDivElement>(null);
   const metaRef = useRef<HTMLDivElement>(null);
+  const labelRef = useRef<HTMLDivElement>(null);
+  const portraitRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
 
-    const els = [
-      imgWrapRef.current,
-      headingRef.current,
-      supportRef.current,
-      ctaRef.current,
-      metaRef.current,
-    ];
+    const ctx = gsap.context(() => {
+      const headingLines =
+        headingRef.current?.querySelectorAll(".hero-line");
 
-    if (prefersReducedMotion) {
-      els.forEach((el) => el && gsap.set(el, { opacity: 1, y: 0, scale: 1 }));
-      return;
-    }
+      if (prefersReducedMotion) {
+        gsap.set(
+          [
+            labelRef.current,
+            headingLines,
+            supportRef.current,
+            ctaRef.current?.children,
+            metaRef.current,
+            portraitRef.current,
+          ],
+          {
+            opacity: 1,
+            y: 0,
+            x: 0,
+            scale: 1,
+          }
+        );
 
-    const tl = gsap.timeline({ delay: 0.15 });
+        return;
+      }
 
-    if (imgWrapRef.current) {
-      tl.fromTo(
-        imgWrapRef.current,
-        { opacity: 0, scale: 1.05 },
-        { opacity: 1, scale: 1, duration: 1.8, ease: "power3.out" },
-        0
-      );
-    }
-
-    if (headingRef.current) {
-      tl.fromTo(
-        headingRef.current.querySelectorAll(".hero-line"),
-        { y: 40, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 1,
-          ease: "power4.out",
-          stagger: 0.12,
-        },
-        0.3
-      );
-    }
-
-    if (supportRef.current) {
-      tl.fromTo(
-        supportRef.current,
-        { y: 24, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.9, ease: "power3.out" },
-        0.7
-      );
-    }
-
-    if (ctaRef.current) {
-      tl.fromTo(
-        ctaRef.current.children,
-        { y: 20, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.7,
+      const tl = gsap.timeline({
+        defaults: {
           ease: "power3.out",
-          stagger: 0.1,
         },
-        0.9
-      );
-    }
+      });
 
-    if (metaRef.current) {
-      tl.fromTo(
-        metaRef.current,
-        { y: 16, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.7, ease: "power3.out" },
-        1.0
-      );
-    }
+      /* ---------------------------------------------
+         ROLE LABEL
+      --------------------------------------------- */
+
+      if (labelRef.current) {
+        tl.fromTo(
+          labelRef.current,
+          {
+            opacity: 0,
+            y: -15,
+          },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.7,
+          },
+          0.1
+        );
+      }
+
+      /* ---------------------------------------------
+         PORTRAIT
+      --------------------------------------------- */
+
+      if (portraitRef.current) {
+        tl.fromTo(
+          portraitRef.current,
+          {
+            opacity: 0,
+            y: 40,
+            scale: 1.04,
+          },
+          {
+            opacity: 1,
+            y: 0,
+            scale: 1,
+            duration: 1.4,
+            ease: "power4.out",
+          },
+          0.2
+        );
+      }
+
+      /* ---------------------------------------------
+         MAIN HEADING
+      --------------------------------------------- */
+
+      if (headingLines) {
+        tl.fromTo(
+          headingLines,
+          {
+            opacity: 0,
+            y: 55,
+          },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 1.1,
+            stagger: 0.12,
+            ease: "power4.out",
+          },
+          0.25
+        );
+      }
+
+      /* ---------------------------------------------
+         SUPPORTING TEXT
+      --------------------------------------------- */
+
+      if (supportRef.current) {
+        tl.fromTo(
+          supportRef.current,
+          {
+            opacity: 0,
+            y: 25,
+          },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.8,
+          },
+          0.8
+        );
+      }
+
+      /* ---------------------------------------------
+         CTA BUTTONS
+      --------------------------------------------- */
+
+      if (ctaRef.current) {
+        tl.fromTo(
+          ctaRef.current.children,
+          {
+            opacity: 0,
+            y: 20,
+          },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.7,
+            stagger: 0.1,
+          },
+          1
+        );
+      }
+
+      /* ---------------------------------------------
+         BOTTOM META
+      --------------------------------------------- */
+
+      if (metaRef.current) {
+        tl.fromTo(
+          metaRef.current,
+          {
+            opacity: 0,
+            y: 18,
+          },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.7,
+          },
+          1.1
+        );
+      }
+
+      /* ---------------------------------------------
+         MARQUEE
+      --------------------------------------------- */
+
+      if (marqueeRef.current) {
+        gsap.to(marqueeRef.current, {
+          xPercent: -50,
+          duration: 32,
+          repeat: -1,
+          ease: "none",
+        });
+      }
+    }, heroRef);
+
+    return () => ctx.revert();
   }, []);
 
   return (
     <section
       id="hero"
-      className="section-dark relative w-full min-h-[100dvh] overflow-hidden bg-near-black"
+      ref={heroRef}
+      className="relative min-h-[100dvh] w-full overflow-hidden bg-[#0a0a0a] text-cream"
     >
-      {/* Portrait — sits behind/beside typography, not a card */}
+      {/* =================================================
+          BACKGROUND
+      ================================================= */}
+
       <div
-        ref={imgWrapRef}
-        className="absolute inset-0 flex items-center justify-end pointer-events-none select-none"
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+      >
+        {/* Soft atmosphere */}
+        <div className="absolute left-1/2 top-1/2 h-[70vw] w-[70vw] -translate-x-1/2 -translate-y-1/2 rounded-full bg-white/[0.025] blur-3xl" />
+
+        {/* =================================================
+            GIANT MARQUEE
+        ================================================= */}
+
+        <div className="absolute left-0 right-0 top-[18vh] overflow-hidden whitespace-nowrap">
+          <div
+            ref={marqueeRef}
+            className="flex w-max select-none font-light leading-none tracking-[-0.07em] text-[19vw] text-cream/[0.08] sm:text-[18vw] lg:text-[17vw]"
+          >
+            <span className="pr-[6vw]">
+              VASIKARAN — AI &amp; DATA —
+            </span>
+
+            <span className="pr-[6vw]">
+              VASIKARAN — AI &amp; DATA —
+            </span>
+
+            <span className="pr-[6vw]">
+              VASIKARAN — AI &amp; DATA —
+            </span>
+
+            <span className="pr-[6vw]">
+              VASIKARAN — AI &amp; DATA —
+            </span>
+          </div>
+        </div>
+
+        {/* Editorial horizontal line */}
+        <div className="absolute left-5 right-5 top-1/2 h-px bg-cream/[0.08] sm:left-8 sm:right-8 lg:left-10 lg:right-10" />
+
+        {/* Vignette */}
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_25%,rgba(0,0,0,0.5)_100%)]" />
+      </div>
+
+      {/* =================================================
+          ROLE LABEL
+      ================================================= */}
+
+      <div
+        ref={labelRef}
+        className="absolute left-5 top-24 z-30 sm:left-8 sm:top-28 lg:left-10 lg:top-28"
+      >
+        <div className="flex items-center gap-3 text-[10px] uppercase tracking-[0.22em] text-cream/55 sm:text-xs">
+          <span className="h-1.5 w-1.5 rounded-full bg-cream" />
+
+          <span>AI &amp; Data Science</span>
+        </div>
+      </div>
+
+      {/* =================================================
+          PORTRAIT
+      ================================================= */}
+
+      <div
+        ref={portraitRef}
+        className="pointer-events-none absolute bottom-[28%] right-[2%] z-[15] hidden w-[30vw] max-w-[500px] lg:block"
         aria-hidden="true"
       >
-        <div className="relative h-[62%] w-[62%] xs:h-[58%] xs:w-[58%] sm:h-[65%] sm:w-[50%] md:h-[78%] md:w-[42%] lg:h-[88%] lg:w-[38%] mr-[-8%] sm:mr-[-4%] md:mr-0 mt-[8%] md:mt-0">
-          <Image
-            src={profile.portraitSrc}
-            alt=""
-            fill
-            priority
-            sizes="(max-width: 768px) 60vw, 40vw"
-            className="object-contain object-bottom grayscale contrast-125 opacity-80 md:opacity-90"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-near-black via-transparent to-transparent" />
-          <div className="absolute inset-0 bg-gradient-to-r from-near-black via-transparent to-transparent md:from-near-black/60" />
-        </div>
+        <img
+          src="/vasikaran-portrait.png"
+          alt=""
+          className="h-auto w-full object-contain"
+        />
       </div>
 
-      <div className="relative z-10 flex min-h-[100dvh] flex-col justify-between px-5 pt-24 pb-8 sm:px-6 sm:pt-28 sm:pb-10 md:px-8 md:pt-32 md:pb-12">
-        {/* Middle: headline + support */}
-        <div className="flex-1 flex flex-col justify-center max-w-5xl">
-          <h1
-            ref={headingRef}
-            className="text-cream font-light leading-[0.92] tracking-tightest2 text-display-mobile sm:text-display-tablet lg:text-display-desktop"
-          >
-            <span className="hero-line block">AI &amp; Data</span>
-            <span className="hero-line block">Science</span>
-            <span className="hero-line block">Developer</span>
-          </h1>
+      {/* =================================================
+          MAIN HERO CONTENT
+      ================================================= */}
 
-          <p
-            ref={supportRef}
-            className="balance mt-8 max-w-md sm:max-w-lg text-cream/80 text-base sm:text-lg leading-relaxed font-light tracking-tight"
-          >
-            {profile.heroSupport}
-          </p>
+      <div className="relative z-20 flex min-h-[100dvh] flex-col justify-between px-5 pb-6 pt-40 sm:px-8 sm:pb-8 sm:pt-44 lg:px-10 lg:pt-40">
+        <div className="flex flex-1 items-center pb-10 sm:pb-14 lg:pb-20 lg:translate-y-8">
+          <div className="w-full">
+            {/* Editorial section number */}
+
+            <div className="mb-5 text-[10px] uppercase tracking-[0.22em] text-cream/40 sm:mb-6">
+              01 / Introduction
+            </div>
+
+            {/* =================================================
+                MAIN HEADING
+            ================================================= */}
+
+            <h1
+              ref={headingRef}
+              className="max-w-[1300px] font-light leading-[0.82] tracking-[-0.065em] text-cream"
+              style={{
+                fontSize: "clamp(4rem, 9.2vw, 9.5rem)",
+              }}
+            >
+              <span className="hero-line block">
+                AI &amp; DATA
+              </span>
+
+              <span className="hero-line block">
+                SCIENCE
+              </span>
+
+              <span className="hero-line block">
+                DEVELOPER
+              </span>
+            </h1>
+
+            {/* =================================================
+                SUPPORTING CONTENT
+            ================================================= */}
+
+            <div className="mt-8 flex flex-col gap-6 sm:mt-10 lg:ml-[27vw] lg:mt-8 lg:items-start">
+              <p
+                ref={supportRef}
+                className="max-w-md text-sm font-light leading-relaxed tracking-[-0.01em] text-cream/65 sm:text-base"
+              >
+                {profile.heroSupport}
+              </p>
+
+              {/* =================================================
+                  CTA
+              ================================================= */}
+
+              <div
+                ref={ctaRef}
+                className="flex flex-wrap items-center gap-3"
+              >
+                <a
+                  href="#projects"
+                  className="group inline-flex items-center gap-3 rounded-full bg-cream px-5 py-3 text-xs font-medium uppercase tracking-[0.08em] text-black transition-all duration-300 hover:bg-white hover:px-6"
+                >
+                  <span>View My Work</span>
+
+                  <ArrowUpRight
+                    size={14}
+                    strokeWidth={1.8}
+                    className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  />
+                </a>
+
+                <a
+                  href="#contact"
+                  className="group inline-flex items-center gap-3 rounded-full border border-cream/25 px-5 py-3 text-xs font-medium uppercase tracking-[0.08em] text-cream transition-all duration-300 hover:border-cream/60 hover:bg-cream/[0.06]"
+                >
+                  Contact Me
+                </a>
+              </div>
+            </div>
+          </div>
         </div>
 
-        {/* Bottom: metadata + CTAs */}
-        <div className="flex flex-col gap-8 sm:flex-row sm:items-end sm:justify-between">
-          <div ref={metaRef} className="text-soft-gray text-xs sm:text-sm leading-relaxed">
+        {/* =================================================
+            BOTTOM META
+        ================================================= */}
+
+        <div
+          ref={metaRef}
+          className="mt-12 flex flex-col gap-5 border-t border-cream/15 pt-4 text-[9px] uppercase tracking-[0.18em] text-cream/45 sm:flex-row sm:items-end sm:justify-between sm:text-[10px]"
+        >
+          {/* Location */}
+
+          <div>
             <p>Chennai, Tamil Nadu, India</p>
-            <p>Machine Learning · Deep Learning · NLP · AI Engineering</p>
           </div>
 
-          <div ref={ctaRef} className="flex flex-wrap items-center gap-3">
-            <a
-              href="#projects"
-              className="inline-flex items-center rounded-full bg-cream text-black px-6 py-3 text-sm tracking-tight transition-transform duration-250 hover:scale-[1.03] active:scale-[0.98]"
-            >
-              View My Work
-            </a>
-            <a
-              href="#contact"
-              className="inline-flex items-center rounded-full border border-border-gray text-cream px-6 py-3 text-sm tracking-tight transition-colors duration-250 hover:bg-cream/10"
-            >
-              Contact Me
-            </a>
+          {/* Technologies */}
+
+          <div className="flex flex-wrap gap-x-4 gap-y-2">
+            <span>Machine Learning</span>
+
+            <span>Deep Learning</span>
+
+            <span>NLP</span>
+
+            <span>AI Engineering</span>
           </div>
+
+          {/* Scroll */}
+
+          <a
+            href="#about"
+            className="group flex items-center gap-2 text-cream/60 transition-colors duration-300 hover:text-cream"
+          >
+            <span>Scroll to explore</span>
+
+            <ArrowDown
+              size={13}
+              strokeWidth={1.4}
+              className="transition-transform duration-300 group-hover:translate-y-1"
+            />
+          </a>
         </div>
       </div>
-
-      <a
-        href="#about"
-        aria-label="Scroll to About section"
-        className="hidden md:flex absolute bottom-8 left-8 z-10 items-center justify-center h-9 w-9 rounded-full border border-border-gray text-cream transition-opacity duration-300 hover:opacity-60"
-      >
-        <ArrowDown size={16} strokeWidth={1.5} aria-hidden="true" />
-      </a>
     </section>
   );
 }

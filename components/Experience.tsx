@@ -5,49 +5,71 @@ export default function Experience() {
   return (
     <section
       id="experience"
-      className="section-light relative w-full bg-cream px-5 py-24 sm:px-6 sm:py-32 md:px-8 md:py-40"
+      className="bg-cream px-6 py-24 text-black sm:px-8 sm:py-28 lg:px-12 lg:py-32"
     >
-      <div className="mx-auto max-w-6xl">
+      <div className="mx-auto max-w-[1500px]">
+
+        {/* Section Heading */}
         <Reveal>
-          <span className="text-black/50 text-xs uppercase tracking-widest">
-            Track Record
-          </span>
-          <h2 className="mt-4 mb-16 md:mb-20 text-black font-light tracking-tightest3 text-5xl sm:text-6xl md:text-7xl leading-[0.95]">
-            Experience
-          </h2>
+          <div className="mb-16 sm:mb-20">
+            <p className="text-xs uppercase tracking-[0.22em] text-black/50">
+              Track Record
+            </p>
+
+            <h2 className="mt-4 text-5xl font-light tracking-[-0.05em] sm:text-6xl md:text-7xl lg:text-8xl">
+              Experience
+            </h2>
+          </div>
         </Reveal>
 
+        {/* Experience List */}
         <div className="flex flex-col">
-          {experience.map((role) => (
-            <Reveal key={role.role}>
-              <article className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-12 border-t border-border-dark py-10 md:py-14 last:border-b">
+          {experience.map((role, index) => (
+            <Reveal key={`${role.role}-${role.org}`} delay={index * 0.05}>
+              <article className="grid grid-cols-1 gap-6 border-t border-black/15 py-10 last:border-b sm:py-12 md:grid-cols-12 md:gap-12 md:py-14">
+
+                {/* Date */}
                 <div className="md:col-span-3">
-                  <p className="text-black text-sm sm:text-base tracking-tight">
+                  <p className="text-sm tracking-tight text-black/60 sm:text-base">
                     {role.dates}
                   </p>
                 </div>
+
+                {/* Role Details */}
                 <div className="md:col-span-9">
-                  <h3 className="text-black text-2xl sm:text-3xl md:text-4xl font-light tracking-tightest3 leading-[1.05]">
+                  <h3 className="text-2xl font-light leading-[1.05] tracking-[-0.03em] text-black sm:text-3xl md:text-4xl">
                     {role.role}
                   </h3>
-                  <p className="mt-2 text-black/60 text-base sm:text-lg tracking-tight">
+
+                  <p className="mt-2 text-base tracking-tight text-black/55 sm:text-lg">
                     {role.org}
                   </p>
-                  <ul className="mt-6 flex flex-col gap-2 max-w-2xl">
+
+                  {/* Responsibilities */}
+                  <ul className="mt-6 flex max-w-3xl flex-col gap-3">
                     {role.points.map((point) => (
                       <li
                         key={point}
-                        className="text-black/70 text-sm sm:text-base font-light leading-relaxed pl-4 relative before:content-['—'] before:absolute before:left-0 before:text-black/40"
+                        className="relative pl-5 text-sm font-light leading-relaxed text-black/70 sm:text-base"
                       >
+                        <span
+                          className="absolute left-0 text-black/35"
+                          aria-hidden="true"
+                        >
+                          —
+                        </span>
+
                         {point}
                       </li>
                     ))}
                   </ul>
                 </div>
+
               </article>
             </Reveal>
           ))}
         </div>
+
       </div>
     </section>
   );

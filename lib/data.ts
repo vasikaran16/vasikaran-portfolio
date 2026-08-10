@@ -1,16 +1,25 @@
 export const profile = {
   name: "Vasikaran A",
   firstName: "Vasikaran",
+
   role: "AI & Data Science Developer",
   roleShort: "AI & Data Science",
+
   heroHeadline: "AI & Data Science Developer",
+
   heroSupport:
-    "I turn data and AI concepts into useful applications, from predictive healthcare systems to personalized recommendation platforms.",
+    "I build practical AI solutions that turn data and machine learning into useful applications. My focus is on developing intelligent systems that solve real-world problems and create meaningful user experiences.",
+
   email: "vasiv7521@gmail.com",
+
   phone: "6383721157",
+
   location: "Chennai, Tamil Nadu, India",
+
   github: "https://github.com/vasikaran16",
+
   linkedin: "https://www.linkedin.com/in/vasikaran-a-/",
+
   portraitSrc: "/vasikaran-portrait.png",
 };
 
@@ -34,75 +43,122 @@ export const drawerLinks = [
 export const about = {
   label: "About",
   heading: "About Me",
+
   paragraph:
-    "I'm an Artificial Intelligence & Data Science undergraduate who enjoys turning ideas into practical software. My work has taken me from building machine learning models for clinical risk prediction to developing an NLP-based movie recommendation system and a full-stack student portfolio portal. I like working across the complete development process—from preparing data and training models to creating interactive applications with Streamlit and integrating databases. During my internship, I also gained experience with Django, Generative AI, SQL, Git, and Agile development. I'm currently focused on strengthening my AI engineering and software development skills while building applications that solve meaningful real-world problems.",
+  "I’m passionate about using technology to turn ideas into practical solutions. As an AI & Data Science developer, I enjoy working with data, building machine learning models, and developing applications that bring intelligent systems into real-world use. I’m naturally curious and enjoy learning through hands-on projects, experimenting with new approaches, and solving problems along the way. My goal is to continue growing as an AI engineer while building reliable, meaningful applications that combine data, intelligence, and effective software design.",
+
   metadata: "B.Tech AI & Data Science · Chennai, Tamil Nadu",
 };
 
 export const skillCategories = [
   {
     label: "Programming",
-    skills: ["Python", "HTML"],
-  },
-  {
-    label: "Machine Learning & AI",
     skills: [
-      "Scikit-learn",
-      "TensorFlow",
-      "Pandas",
-      "NumPy",
-      "Natural Language Processing",
-      "Machine Learning",
-      "Deep Learning",
-      "Generative AI",
+      "Python",
+      "SQL",
     ],
   },
   {
-    label: "Data Analytics",
-    skills: ["Power BI", "Excel", "Tableau"],
+    label: "Machine Learning",
+    skills: [
+      "Scikit-learn",
+      "XGBoost",
+      "CatBoost",
+      "Predictive Modeling",
+      "Feature Engineering",
+    ],
   },
   {
-    label: "Web Development & Deployment",
-    skills: ["Streamlit", "Django", "Responsive Front-End Development"],
+    label: "Deep Learning",
+    skills: [
+      "TensorFlow",
+      "Keras",
+      "CNN",
+      "Computer Vision",
+      "NLP",
+    ],
   },
   {
-    label: "Database",
-    skills: ["SQL"],
+    label: "Data Science",
+    skills: [
+      "Pandas",
+      "NumPy",
+      "Data Analysis",
+      "Data Visualization",
+      "Jupyter Notebook",
+    ],
   },
   {
-    label: "Tools & Development",
-    skills: ["Git", "GitHub", "VS Code"],
+    label: "Tools & Deployment",
+    skills: [
+      "Streamlit",
+      "Git",
+      "GitHub",
+      "Google Colab",
+      "Power BI",
+      "Tableau",
+    ],
   },
 ];
 
 export const projects = [
   {
     id: "01",
+
     title:
       "AI-Based Early Detection and Risk Prediction of Jaundice Using Clinical Liver Function Test Data",
+
     valueProposition:
       "A machine learning application designed to predict jaundice risk from Liver Function Test (LFT) data and provide real-time clinical risk predictions.",
+
     highlights: [
       "Developed and evaluated machine learning models using LFT data, with data preprocessing, feature engineering, and model evaluation to improve prediction accuracy.",
+
       "Built the application using Python, Scikit-learn, Pandas, and Streamlit.",
+
       "Developed a Streamlit web application for real-time clinical risk prediction.",
     ],
-    technologies: ["Python", "Scikit-learn", "Pandas", "Streamlit"],
-    repo: "https://github.com/vasikaran16/AI-Based-Early-Detection-and-Risk-Prediction-of-Jaundice-Using-Clinical-Liver-Function-Test-Data",
+
+    technologies: [
+      "Python",
+      "Scikit-learn",
+      "Pandas",
+      "Streamlit",
+    ],
+
+    repo:
+      "https://github.com/vasikaran16/AI-Based-Early-Detection-and-Risk-Prediction-of-Jaundice-Using-Clinical-Liver-Function-Test-Data",
+
     live: null,
   },
+
   {
     id: "02",
+
     title: "IMDb Movie Recommendation System",
+
     valueProposition:
       "A content-based recommendation application that analyzes movie descriptions and generates personalized movie recommendations.",
+
     highlights: [
       "Built a content-based recommendation system using TF-IDF vectorization and cosine similarity.",
+
       "Applied NLP techniques to analyze movie descriptions and generate personalized recommendations.",
+
       "Developed an interactive Streamlit application for real-time movie recommendations.",
     ],
-    technologies: ["Python", "NLP", "Scikit-learn", "TF-IDF", "Streamlit"],
-    repo: "https://github.com/vasikaran16/movie-recommendation",
+
+    technologies: [
+      "Python",
+      "NLP",
+      "Scikit-learn",
+      "TF-IDF",
+      "Streamlit",
+    ],
+
+    repo:
+      "https://github.com/vasikaran16/movie-recommendation",
+
     live: null,
   },
 ];
