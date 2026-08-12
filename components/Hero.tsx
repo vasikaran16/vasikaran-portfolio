@@ -265,10 +265,10 @@ export default function Hero() {
       ================================================= */}
 
       <div
-        ref={portraitRef}
-        className="pointer-events-none absolute bottom-[28%] right-[2%] z-[15] hidden w-[30vw] max-w-[500px] lg:block"
-        aria-hidden="true"
-      >
+  ref={portraitRef}
+  className="pointer-events-none absolute bottom-[18%] right-[50%] z-[15] w-[55vw] max-w-[280px] translate-x-1/2 lg:bottom-[28%] lg:right-[2%] lg:w-[30vw] lg:max-w-[500px] lg:translate-x-0"
+  aria-hidden="true"
+>
         <img
           src="/vasikaran-portrait.png"
           alt=""
